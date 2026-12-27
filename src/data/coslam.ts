@@ -1,29 +1,23 @@
-export type AudienceChannel = "all" | "particulier" | "pro";
-
-export interface ProductItem {
+export interface RetailProduct {
   id: string;
-  line: "Novaliss" | "Coco-Rice";
-  stepBadge?: string;
+  badge: string;
   name: string;
-  subtitle: string;
   format: string;
-  channels: ("particulier" | "pro")[];
-  audienceLabel: string;
+  hairType: string;
   freeFrom: string[];
-  actives: string[];
   description: string;
   image: string;
   imageAlt: string;
-  featured?: boolean;
 }
 
-export interface ProtocolStep {
-  stepNumber: string;
-  bottleName: string;
-  phaseTitle: string;
-  durationHint: string;
-  actionSummary: string;
-  technicalDetail: string;
+export interface ProProduct {
+  id: string;
+  badge: string;
+  name: string;
+  format: string;
+  yieldNote: string;
+  freeFrom: string[];
+  description: string;
   image: string;
   imageAlt: string;
 }
@@ -34,151 +28,131 @@ export const BRAND_INFO = {
   subName: "COSMETICS",
   contactPerson: "Lamia",
   city: "Oran",
-  originDetail: "Formulation & Solutions Capillaires, Sidi Chami, Oran",
+  originDetail: "Laboratoire & Marque Algérienne de Soins Capillaires, Sidi Chami, Oran",
   phoneDisplay: "0771 63 38 71",
   phoneE164: "+213771633871",
   whatsappNumber: "213771633871",
-  deliveryScope: "Livraison 58 wilayas (Particuliers & Salons)",
+  deliveryScope: "Vente directe en ligne, livraison 58 wilayas",
 };
 
-export const PRODUCTS: ProductItem[] = [
+/**
+ * ESPACE PARTICULIERS (B2C) — Vente à l'unité, routine maison & livraison à domicile
+ */
+export const PARTICULIER_PRODUCTS: RetailProduct[] = [
   {
-    id: "pack-novaliss-pro",
-    line: "Novaliss",
-    stepBadge: "Pack 3 Étapes",
-    name: "Protocole Complet Novaliss Cysteine",
-    subtitle: "Shampoing Préparateur Step 1 + Cysteine Treatment Step 2 + Masque Fixateur Step 3",
-    format: "Coffret Pro 3 × 1 Litre",
-    channels: ["pro", "particulier"],
-    audienceLabel: "Salons de coiffure & Usage expert",
-    freeFrom: ["0% Formol", "0% Acide glyoxylique", "0% Sulfate", "0% Parabène"],
-    actives: ["Cystéine", "Kératine", "Protéines", "Acides aminés"],
-    description:
-      "Le système complet en trois étapes conçu par Coslam Cosmetics pour un lissage organique haute brillance, sans fumée irritante ni agression de la fibre capillaire.",
-    image: "/images/novaliss-trio.jpg",
-    imageAlt:
-      "Les trois flacons pompe 1 Litre du protocole Novaliss Cysteine Coslam Cosmetics en laboratoire",
-    featured: true,
-  },
-  {
-    id: "novaliss-step2-cysteine",
-    line: "Novaliss",
-    stepBadge: "Step 2",
-    name: "Novaliss Cysteine Treatment",
-    subtitle: "Lissage capillaire à base de Kératine, Protéines et Acides aminés",
-    format: "Flacon Pompe 1 Litre (33.81 fl oz)",
-    channels: ["pro", "particulier"],
-    audienceLabel: "Salons & Particuliers",
-    freeFrom: ["0% Formol", "0% Acide glyoxylique", "0% Parabène"],
-    actives: ["Cystéine pure", "Protéines", "Kératine"],
-    description:
-      "Soin lissant thermo-actif à la cystéine qui discipline durablement les frisottis, hydrate la fibre en profondeur et apporte un fini soyeux effet miroir.",
-    image: "/images/step2-cysteine-portrait.jpg",
-    imageAlt:
-      "Flacon 1 Litre Novaliss Cysteine Treatment Step 2 de Coslam Cosmetics posé sur le sable",
-    featured: true,
-  },
-  {
-    id: "coco-rice-duo",
-    line: "Coco-Rice",
-    stepBadge: "Routine Entretien",
+    id: "b2c-coco-rice-duo",
+    badge: "Routine Maison Complète",
     name: "Duo Réparateur Coco-Rice",
-    subtitle: "Shampoing 0% Sulfate (400 ml) et Masque Nutritif Intense Coco-Rice",
-    format: "Flacon 400 ml + Pot Masque",
-    channels: ["particulier", "pro"],
-    audienceLabel: "Entretien maison & Revente salon",
-    freeFrom: ["0% Sulfate", "Sans sel agressif"],
-    actives: ["Extrait de noix de coco", "Protéines de riz"],
+    format: "Shampoing 400 ml + Pot Masque Nutritif",
+    hairType: "Cheveux secs, abîmés, cassants ou lissés",
+    freeFrom: ["0% Sulfate", "Sans sel décapant"],
     description:
-      "La routine quotidienne pour cheveux secs, abîmés et cassants. Prolonge la tenue du lissage à la cystéine à la maison tout en redonnant souplesse et nutrition.",
+      "Le pack idéal à la maison pour nourrir intensément les longueurs fragilisées et doubler la tenue d'un lissage sans décaper la fibre.",
     image: "/images/coco-rice-duo.jpg",
     imageAlt:
-      "Shampoing 400 ml à bouchon doré et pot de masque nutritif Coco-Rice par Coslam Cosmetics",
-    featured: true,
+      "Duo Shampoing 400 ml à bouchon doré et Masque Nutritif Coco-Rice par Coslam Cosmetics",
   },
   {
-    id: "novaliss-step1-shampoing",
-    line: "Novaliss",
-    stepBadge: "Step 1",
-    name: "Novaliss Shampoing Préparateur",
-    subtitle: "Nettoyage profond et ouverture contrôlée des cuticules",
-    format: "Flacon Pompe 1 Litre",
-    channels: ["pro"],
-    audienceLabel: "Usage professionnel en salon",
-    freeFrom: ["0% Sulfate", "0% Parabène"],
-    actives: ["Base lavante douce pH alcalin contrôlé"],
+    id: "b2c-coco-rice-shampoing",
+    badge: "Usage Quotidien",
+    name: "Shampoing Soin Coco-Rice",
+    format: "Flacon 400 ml à bouchon doré",
+    hairType: "Idéal entretien post-lissage",
+    freeFrom: ["0% Sulfate", "Lavage doux"],
     description:
-      "Élimine les résidus coiffants et prépare la fibre capillaire en ouvrant délicatement les écailles pour maximiser la pénétration du soin à la cystéine.",
-    image: "/images/step1-shampoing.jpg",
-    imageAlt: "Flacon pompe Novaliss Shampoing Préparateur Step 1 Coslam Cosmetics",
+      "Nettoie en douceur au lait de coco et aux protéines de riz tout en préservant la kératine, la cystéine et l'hydratation naturelle du cheveu.",
+    image: "/images/coco-rice-shampoing.jpg",
+    imageAlt: "Flacon Shampoing Coco-Rice 400 ml 0% Sulfate Coslam Cosmetics",
   },
   {
-    id: "novaliss-step3-masque",
-    line: "Novaliss",
-    stepBadge: "Step 3",
-    name: "Novaliss Masque Fixateur",
-    subtitle: "Fermeture des écailles et protection longue durée du lissage",
-    format: "Flacon Pompe 1 Litre",
-    channels: ["pro"],
-    audienceLabel: "Usage professionnel en salon",
-    freeFrom: ["0% Sulfate", "0% Parabène"],
-    actives: ["Agents scellants", "Complexe lipidique protecteur"],
-    description:
-      "Rétablit le pH physiologique du cheveu après le passage des plaques, referme les cuticules et verrouille l'hydratation pour prolonger la durée du lissage.",
-    image: "/images/step3-masque.jpg",
-    imageAlt: "Flacon pompe Novaliss Masque Fixateur Step 3 Coslam Cosmetics",
-  },
-  {
-    id: "coco-rice-masque-pot",
-    line: "Coco-Rice",
+    id: "b2c-coco-rice-masque",
+    badge: "Nutrition Intense",
     name: "Masque Nutritif Coco-Rice",
-    subtitle: "Soin profond reconstructeur pour cheveux secs, abîmés et cassants",
-    format: "Pot généreux familial & salon",
-    channels: ["particulier", "pro"],
-    audienceLabel: "Particuliers & Bac salon",
-    freeFrom: ["0% Sulfate"],
-    actives: ["Lait de coco", "Acides aminés de riz"],
+    format: "Pot généreux familial",
+    hairType: "Pointes fourchues & cheveux rebelles",
+    freeFrom: ["0% Sulfate", "Démêlage immédiat"],
     description:
-      "Texture riche et fondante qui répare les pointes fragilisées, facilite le démêlage instantané et préserve la douceur des cheveux lissés ou colorés.",
+      "Crème riche au coco et acides aminés de riz qui répare la casse, assouplit les cheveux dès la première pose et redonne un toucher soyeux.",
     image: "/images/coco-rice-masque.jpg",
-    imageAlt: "Pot de masque capillaire Coco-Rice Coslam Cosmetics en laboratoire",
+    imageAlt: "Pot de Masque Nutritif Coco-Rice Coslam Cosmetics",
+  },
+  {
+    id: "b2c-novaliss-cysteine",
+    badge: "Soin Lissant Organique",
+    name: "Novaliss Cysteine Treatment",
+    format: "Flacon 1 Litre longue durée",
+    hairType: "Frisottis, volume & cheveux ternes",
+    freeFrom: ["0% Formol", "0% Acide glyoxylique", "0% Parabène"],
+    description:
+      "Soin lissant à la cystéine, kératine et protéines pour obtenir une chevelure souple, disciplinée et brillante sans odeur ni fumée agressive.",
+    image: "/images/step2-cysteine-portrait.jpg",
+    imageAlt: "Flacon Novaliss Cysteine Treatment Coslam Cosmetics sur la plage",
   },
 ];
 
-export const PROTOCOL_STEPS: ProtocolStep[] = [
+/**
+ * ESPACE PROFESSIONNELS & SALONS (B2B) — Formats Cabine 1L, Coffrets Pro & Lots Revente
+ */
+export const PRO_PRODUCTS: ProProduct[] = [
   {
-    stepNumber: "STEP 1",
-    bottleName: "Shampoing Préparateur",
-    phaseTitle: "Purifier la fibre et ouvrir les cuticules",
-    durationHint: "Double lavage préparatoire",
-    actionSummary: "Nettoie en profondeur sans sulfate ni parabène",
-    technicalDetail:
-      "Débarrasse la chevelure des silicones, sébum et impuretés tout en soulevant délicatement les écailles pour accueillir les acides aminés du Step 2.",
-    image: "/images/step1-shampoing.jpg",
-    imageAlt: "Novaliss Step 1 Shampoing Préparateur",
+    id: "b2b-pack-novaliss-3x1l",
+    badge: "Pack Cabine Salon",
+    name: "Coffret Intégral Novaliss Cysteine (3 × 1L)",
+    format: "3 Flacons Pompe Professionnels 1 Litre",
+    yieldNote: "Environ 15 à 20 prestations complètes",
+    freeFrom: ["0% Formol", "0% Acide glyoxylique", "Confort sans fumée"],
+    description:
+      "Le système complet pour salon de coiffure : Shampoing Préparateur + Soin Lissant Cystéine + Masque Fixateur acide pour une tenue longue durée.",
+    image: "/images/novaliss-trio.jpg",
+    imageAlt: "Les 3 flacons pompe 1 Litre du protocole professionnel Novaliss en laboratoire",
   },
   {
-    stepNumber: "STEP 2",
-    bottleName: "Cysteine Treatment",
-    phaseTitle: "Infuser la cystéine, les protéines et la kératine",
-    durationHint: "Pose sur mèches + thermo-scellement",
-    actionSummary: "0% Formol, 0% Acide glyoxylique, 0% Parabène",
-    technicalDetail:
-      "La synergie de cystéine bio-affinitive et de kératine assouplit la structure interne du cheveu sans dégagement irritant, pour une brillance miroir et un toucher naturel.",
+    id: "b2b-cysteine-1l",
+    badge: "Réassort Cabine",
+    name: "Novaliss Cysteine Treatment (Format Pro)",
+    format: "Flacon Pompe 1 Litre (33.81 fl oz)",
+    yieldNote: "Dosage précis à la pompe en salon",
+    freeFrom: ["Cystéine + Kératine", "0% Formol", "0% Parabène"],
+    description:
+      "Recharge individuelle du traitement lissant thermo-actif principal pour les salons à fort volume de prestations lissage et soin botox.",
     image: "/images/step2-cysteine-portrait.jpg",
-    imageAlt: "Novaliss Step 2 Cysteine Treatment",
+    imageAlt: "Flacon professionnel 1 Litre Novaliss Cysteine Treatment",
   },
   {
-    stepNumber: "STEP 3",
-    bottleName: "Masque Fixateur",
-    phaseTitle: "Refermer les écailles et verrouiller la tenue",
-    durationHint: "Finition rééquilibrante au bac",
-    actionSummary: "Protège la durée du lissage et scelle l'hydratation",
-    technicalDetail:
-      "Stabilise la fibre capillaire, referme hermétiquement la cuticule et protège le résultat face à l'humidité pendant plusieurs mois.",
-    image: "/images/step3-masque.jpg",
-    imageAlt: "Novaliss Step 3 Masque Fixateur",
+    id: "b2b-prep-fix-bac",
+    badge: "Technique au Bac",
+    name: "Shampoing Préparateur 1L & Masque Fixateur 1L",
+    format: "Disponibles à l'unité ou en duo technique 2 × 1L",
+    yieldNote: "Préparation cuticule & fermeture pH",
+    freeFrom: ["0% Sulfate", "0% Parabène", "Usage professionnel"],
+    description:
+      "Les deux soins techniques complémentaires au bac : ouverture propre des écailles avant application et scellement protecteur après passage des plaques.",
+    image: "/images/step1-shampoing.jpg",
+    imageAlt: "Flacons techniques 1 Litre Shampoing Préparateur et Masque Fixateur Novaliss",
   },
+  {
+    id: "b2b-lot-revente-coco",
+    badge: "Offre Revente Salon",
+    name: "Pack Revente Cliente Coco-Rice (Lots de 6 ou 12)",
+    format: "Lots de Duos Shampoing 400 ml + Masque",
+    yieldNote: "Marge salon dédiée sur l'entretien maison",
+    freeFrom: ["0% Sulfate", "Entretien post-lissage garanti"],
+    description:
+      "Permettez à vos clientes de repartir du salon avec la routine officielle sans sulfate qui protège votre travail de lissage pendant des mois.",
+    image: "/images/coco-rice-duo.jpg",
+    imageAlt: "Gamme Coco-Rice en présentation revente salon",
+  },
+];
+
+export const ALL_ORDERABLE_OPTIONS: { label: string; group: "Particulier" | "Pro" }[] = [
+  ...PARTICULIER_PRODUCTS.map((p) => ({
+    label: `${p.name} (${p.format})`,
+    group: "Particulier" as const,
+  })),
+  ...PRO_PRODUCTS.map((p) => ({
+    label: `${p.name} (${p.format})`,
+    group: "Pro" as const,
+  })),
 ];
 
 export const WILAYAS_DZ: string[] = [
@@ -252,15 +226,17 @@ export function buildWhatsAppOrderUrl(params: {
   notes?: string;
 }): string {
   const lines = [
-    `Bonjour Lamia, je souhaite commander / demander les tarifs Coslam Cosmetics :`,
-    `- Profil : ${params.clientType}`,
+    params.clientType === "Salon / Professionnel"
+      ? `Bonjour Lamia, demande professionnelle (Salon / Revendeur) pour Coslam Cosmetics :`
+      : `Bonjour Lamia, je souhaite passer une commande particulier chez Coslam Cosmetics :`,
+    `- Espace : ${params.clientType}`,
     params.salonName && params.clientType === "Salon / Professionnel"
       ? `- Salon / Boutique : ${params.salonName}`
       : null,
     params.fullName ? `- Nom : ${params.fullName}` : null,
     `- Produit : ${params.productName}`,
-    `- Quantité souhaitée : ${params.quantity}`,
-    `- Wilaya : ${params.wilaya}`,
+    `- Quantité : ${params.quantity}`,
+    `- Wilaya de livraison : ${params.wilaya}`,
     params.notes ? `- Précision : ${params.notes}` : null,
   ].filter(Boolean);
 
